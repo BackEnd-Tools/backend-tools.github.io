@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release notes | BackEnd Tools</title>
+<meta name="description" content="What is new in Loading Screen, API Builder Pro, AWS Signer, Duplicate Cleaner and Modular Character.">
+<link rel="canonical" href="https://backend-tools.github.io/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BackEnd Tools">
+<meta property="og:title" content="Release notes | BackEnd Tools">
+<meta property="og:description" content="What is new in Loading Screen, API Builder Pro, AWS Signer, Duplicate Cleaner and Modular Character.">
+<meta property="og:url" content="https://backend-tools.github.io/changelog.html">
+<meta property="og:image" content="https://backend-tools.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M7 14C17 14 17 6 27 6" fill="none" stroke="#f5a623" stroke-width="3"/><circle cx="6" cy="14" r="5" fill="#f5a623"/><circle cx="28" cy="6" r="5" fill="#fff"/></svg>BackEnd Tools</a>
+  <nav aria-label="Main"><a href="index.html#plugins">Plugins</a><a href="changelog.html" aria-current="page">Release notes</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap">
+  <div class="intro"><h1>Release notes</h1><p class="lead">The latest version of each plugin.</p></div>
+</section>
+<section class="wrap releases" style="padding-top:40px">
+  <article class="panel notes" id="loading-screen"><h2><a href="plugins/loading-screen.html">Loading Screen</a> 1.6</h2>
+    <div><h3>Added</h3><ul>
+      <li>Loading Progress Bar and Loading Percentage widgets, plus a <code>Get Loading Progress</code> node</li>
+      <li>Random Background and Random Tip widgets</li>
+      <li>Fade out when loading ends</li>
+      <li>A different loading screen for each map</li>
+      <li>Events: loading started, finished and screen closed</li>
+      <li>Loading screens are now visible in Play In Editor (you can turn this off)</li>
+      <li><code>Manual Trigger Timeout</code> closes the screen if <code>End Loading Screen</code> is never called</li>
+      <li>Progress bar and percentage in the example screens (now opens in every UE 5 version)</li>
+    </ul></div>
+    <div><h3>Fixed</h3><ul>
+      <li>The spinner is visible again, and animated materials no longer freeze while loading</li>
+      <li>Ignored Maps and the allowed maps list now work</li>
+      <li>A manual screen no longer stays open forever when a map fails to load</li>
+      <li>Crashes when there is no viewport, world, game instance or widget</li>
+      <li>Missing movie files are skipped instead of breaking the screen</li>
+    </ul></div>
+  </article>
+  <article class="panel notes" id="api-builder-pro"><h2><a href="plugins/api-builder-pro.html">API Builder Pro</a> 1.1</h2>
+    <div><h3>Added</h3><ul>
+      <li><code>Struct Bounded Request With Result</code>: returns success, response code, response text and error</li>
+      <li>Timeout for each request</li>
+      <li>Project-wide default options and headers, which you can also change at runtime</li>
+      <li>Nodes to set several headers at once</li>
+      <li>XML bodies</li>
+      <li><code>DELETE</code>, <code>HEAD</code> and <code>OPTIONS</code> methods</li>
+    </ul></div>
+    <div><h3>Fixed</h3><ul>
+      <li>Missing, null or wrongly typed JSON values no longer break parsing</li>
+      <li>Crashes when the owner is destroyed during a request</li>
+      <li>Blueprints from older versions find their renamed nodes again; the needed config file was missing from the package</li>
+    </ul></div>
+  </article>
+  <article class="panel notes" id="aws-signer"><h2><a href="plugins/aws-signer.html">AWS Signer</a> 1.1</h2>
+    <div><h3>Added</h3><ul>
+      <li>SigV4a support (<code>AWS4-ECDSA-P256-SHA256</code>) for multi-region requests: choose it in the settings or use the new <code>WithVersion</code> nodes</li>
+      <li>New settings: Service, Session Token, Signature Version and Region Set</li>
+    </ul></div>
+    <p>SigV4 is still the default and your existing nodes keep working.</p>
+    <div><h3>Fixed</h3><ul>
+      <li>Wrong signatures with query strings, special characters in paths, custom ports, and binary or non-English content</li>
+      <li>S3 now accepts signed requests</li>
+      <li><code>HEAD</code> requests are sent as <code>HEAD</code></li>
+      <li>Crash when the connection fails; the event now returns code 0 and empty content</li>
+      <li>Several requests at the same time no longer mix up their callbacks</li>
+      <li>Signing keys and responses are no longer written to the log</li>
+      <li>Settings saved with older versions are read again</li>
+    </ul></div>
+  </article>
+  <article class="panel notes" id="duplicate-cleaner"><h2><a href="plugins/duplicate-cleaner.html">Duplicate Cleaner</a> 1.1</h2>
+    <div><h3>Added</h3><ul>
+      <li><b>Duplicate Manager</b> (Tools &gt; Duplicate Cleaner): see every group of duplicates in your project and replace or delete them in bulk</li>
+      <li>Background scan while the editor is idle: start it, stop it or turn it off completely</li>
+      <li>A notification when you add an asset that already exists in your project</li>
+      <li>File sizes, so you can see how much space you get back</li>
+    </ul></div>
+    <div><h3>Fixed</h3><ul>
+      <li>Textures are compared by their real pixels, so more true duplicates are found</li>
+      <li>More settings of curves, meshes and sounds are compared, so fewer assets are wrongly shown as duplicates</li>
+      <li>References stay correct when replacing an asset fails</li>
+      <li>Temporary window settings are no longer saved when you close the window</li>
+    </ul></div>
+  </article>
+  <article class="panel notes" id="modular-character"><h2><a href="plugins/modular-character.html">Modular Character</a> 1.6</h2>
+    <div><h3>Added</h3><ul>
+      <li>The animation class can be changed at runtime and is replicated</li>
+      <li><code>SetCharacterParts</code> now saves the parts to the Game Instance, like <code>SetCharacterPart</code></li>
+    </ul></div>
+    <div><h3>Fixed</h3><ul>
+      <li>Character parts no longer stand apart in different poses before the game starts</li>
+      <li>Saved parts are loaded again after a respawn</li>
+      <li>AI and other players no longer overwrite the local player's saved character</li>
+      <li>Old materials no longer stay on a part that has fewer materials</li>
+      <li>Crashes with missing meshes, a missing root component or part names that are already in use</li>
+      <li>The missing demo character is back in the demo maps</li>
+    </ul></div>
+  </article>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Unreal Engine is a trademark of Epic Games, Inc. BackEnd Tools is not affiliated with Epic Games.</p>
+  <ul><li><a href="changelog.html">Release notes</a></li><li><a href="https://github.com/BackEnd-Tools">GitHub</a></li></ul>
+</div></footer>
+<script src="assets/graph.js"></script>
+</body>
+</html>

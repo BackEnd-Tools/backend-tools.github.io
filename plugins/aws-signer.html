@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Signer: SigV4 requests in Unreal Engine | BackEnd Tools</title>
+<meta name="description" content="Sign AWS requests with SigV4 or SigV4a from Unreal Engine 5.0 to 5.9 Blueprints and C++.">
+<link rel="canonical" href="https://backend-tools.github.io/plugins/aws-signer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BackEnd Tools">
+<meta property="og:title" content="AWS Signer: SigV4 requests in Unreal Engine | BackEnd Tools">
+<meta property="og:description" content="Sign AWS requests with SigV4 or SigV4a from Unreal Engine 5.0 to 5.9 Blueprints and C++.">
+<meta property="og:url" content="https://backend-tools.github.io/plugins/aws-signer.html">
+<meta property="og:image" content="https://backend-tools.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M7 14C17 14 17 6 27 6" fill="none" stroke="#f5a623" stroke-width="3"/><circle cx="6" cy="14" r="5" fill="#f5a623"/><circle cx="28" cy="6" r="5" fill="#fff"/></svg>BackEnd Tools</a>
+  <nav aria-label="Main"><a href="../index.html#plugins">Plugins</a><a href="../changelog.html">Release notes</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap two">
+  <div class="intro">
+    <h1>AWS Signer</h1>
+    <p class="lead">AWS rejects calls that are not signed. This plugin adds the signature, so your game can call API Gateway, S3 and other AWS services.</p>
+    <div class="actions"><a class="button main" href="https://www.fab.com/listings/f183481d-0462-41d3-b98a-5ef93cec3521">Get it on Fab</a><a class="button" href="https://docs.google.com/document/d/1n-g6ySgNR7KlEiI4Vxx9bONMsg07EBt6M4vbw-IDK5M/edit">Read the docs</a></div>
+    <p class="note fab-name">On Fab as SigV4 Request Handler for AWS</p>
+    <dl class="facts"><dt>Version</dt><dd>1.1</dd><dt>Engine</dt><dd>5.0 to 5.9</dd><dt>Platforms</dt><dd>Windows, Linux, Mac, Android, iOS</dd><dt>Works with</dt><dd><a href="api-builder-pro.html">API Builder Pro</a></dd></dl>
+  </div>
+  <div class="graph" style="--h:240px;margin-top:0" data-wires="out>h">
+    <div class="node" style="--x:0px;--y:10px;--w:230px"><header>Aws Sign</header><div class="pins"><ul><li class="exec" aria-label="Input"></li><li class="string">Url</li><li class="enum">Method</li><li class="struct array">Headers</li><li class="string">Content</li></ul><ul class="out"><li class="exec" aria-label="Then"></li><li class="struct array" data-pin="out">Out Headers</li></ul></div></div>
+    <div class="node flow" style="--x:300px;--y:10px;--w:244px"><header>Headers you get back</header><div class="pins"><ul><li class="struct array" data-pin="h"><code>Authorization</code></li><li class="blank"><code>X-Amz-Date</code></li><li class="blank"><code>X-Amz-Content-Sha256</code></li><li class="blank"><code>Host</code></li></ul></div></div>
+  </div>
+</section>
+
+<section class="wrap" id="with-api-builder-pro">
+  <div class="section-head"><h2>Use it with API Builder Pro</h2><p>Sign the call, copy the headers, send it. API Builder Pro then reads the answer into your struct. Shown for a GET request; use the same address in both plugins.</p></div>
+  <div class="graph" style="--h:450px;margin-top:0" data-wires="s-then>loop; s-out>arr; body>add; elem>brk; k>mk; v>mv; hdr>add-h; o1>add-o; done>req; o2>req-o">
+    <div class="node" style="--x:0px;--y:0px;--w:200px"><header>Aws Sign<small>AWS Signer</small></header><div class="pins"><ul><li class="exec" aria-label="Input"></li><li class="string">Url</li></ul><ul class="out"><li class="exec" data-pin="s-then" aria-label="Then"></li><li class="struct array" data-pin="s-out">Out Headers</li></ul></div></div>
+    <div class="node flow" style="--x:250px;--y:0px;--w:210px"><header>For Each Loop<small>Unreal Engine</small></header><div class="pins"><ul><li class="exec" data-pin="loop">Exec</li><li class="struct array" data-pin="arr">Array</li></ul><ul class="out"><li class="exec" data-pin="body">Loop Body</li><li class="struct" data-pin="elem">Element</li><li class="exec" data-pin="done">Completed</li></ul></div></div>
+    <div class="node pure" style="--x:510px;--y:172px;--w:170px"><header>Break Header Info</header><div class="pins"><ul><li class="struct" data-pin="brk" aria-label="Header"></li></ul><ul class="out"><li class="string" data-pin="k">Key</li><li class="string" data-pin="v">Value</li></ul></div></div>
+    <div class="node pure" style="--x:726px;--y:172px;--w:160px"><header>Make Header</header><div class="pins"><ul><li class="string" data-pin="mk">Key</li><li class="string" data-pin="mv">Value</li></ul><ul class="out"><li class="struct" data-pin="hdr">Header</li></ul></div></div>
+    <div class="node pure" style="--x:660px;--y:86px;--w:190px"><header>Get Request Options</header><div class="pins" style="padding-block:6px"><ul class="out"><li class="struct" data-pin="o1">Options</li></ul></div></div>
+    <div class="node" style="--x:920px;--y:0px;--w:200px"><header>Add Header<small>API Builder Pro</small></header><div class="pins"><ul><li class="exec" data-pin="add" aria-label="Input"></li><li class="struct" data-pin="add-o">In Options</li><li class="struct" data-pin="add-h">In Header</li></ul></div></div>
+    <div class="node pure" style="--x:250px;--y:350px;--w:190px"><header>Get Request Options</header><div class="pins"><ul class="out"><li class="struct" data-pin="o2">Options</li></ul></div></div>
+    <div class="node" style="--x:510px;--y:296px;--w:376px"><header>Struct Bounded Request With Result<small>API Builder Pro</small></header><div class="pins"><ul><li class="exec" data-pin="req" aria-label="Input"></li><li class="struct" data-pin="req-o">In Options</li><li class="struct">Struct</li></ul><ul class="out"><li class="exec" aria-label="Then"></li><li class="bool">Success</li><li class="int">Response Code</li></ul></div></div>
+  </div>
+  <p class="note">Signing covers the body too. For POST, PUT and PATCH, the text you sign must match the body that API Builder Pro creates from your struct exactly. <code>Aws Sign Auto Request</code> signs and sends the same text, so it is the simpler choice there.</p>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>What you can do with it</h2></div>
+  <div class="features">
+    <div><h3>Sign only, or sign and send</h3><p><code>Aws Sign</code> gives you the headers. <code>Aws Sign Auto Request</code> also sends the request and returns the response code and content.</p></div>
+    <div><h3>SigV4 and SigV4a</h3><p>SigV4 works for one region. SigV4a signs for several at once, for example for S3 Multi-Region Access Points.</p></div>
+    <div><h3>Choose per call</h3><p>The <code>With Version</code> nodes set the signature version and regions for a single request.</p></div>
+    <div><h3>Temporary credentials</h3><p>Add a session token from STS or Cognito.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="settings">
+  <div class="section-head"><h2>Settings</h2><p>Project Settings &gt; Plugins &gt; Aws Signer</p></div>
+  <table class="settings"><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead><tbody>
+    <tr><th scope="row">Access Key Id</th><td>The access key ID of your AWS credentials.</td><td>AccessKeyId (placeholder)</td></tr>
+    <tr><th scope="row">Secret Access Key</th><td>The secret key. It is stored as plain text and ships with the packaged game, so use restricted or temporary credentials.</td><td>Secret Key (placeholder)</td></tr>
+    <tr><th scope="row">Region</th><td>The AWS region of the service.</td><td>eu-central-1</td></tr>
+    <tr><th scope="row">Service</th><td>The AWS service name, for example <code>execute-api</code> or <code>s3</code>.</td><td>execute-api</td></tr>
+    <tr><th scope="row">Session Token</th><td>Token of temporary credentials. Leave it empty for long-term keys.</td><td>Empty</td></tr>
+    <tr><th scope="row">Signature Version</th><td>SigV4, or SigV4a for several regions.</td><td>SigV4</td></tr>
+    <tr><th scope="row">Region Set</th><td>SigV4a only: regions separated by commas, or <code>*</code>. Empty uses Region.</td><td>Empty</td></tr>
+    <tr><th scope="row">Auto Process Request</th><td>For C++: sends the request right after <code>USign</code> signs it.</td><td>Off</td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>New in 1.1</h2></div>
+  <div class="panel notes"><div><h3>Added</h3><ul>
+    <li>SigV4a support (<code>AWS4-ECDSA-P256-SHA256</code>) for multi-region requests</li>
+    <li>New settings: Service, Session Token, Signature Version and Region Set</li>
+  </ul></div><p>SigV4 is still the default, and your existing nodes keep working. <a href="../changelog.html#aws-signer">All changes in 1.1</a></p></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Unreal Engine is a trademark of Epic Games, Inc. BackEnd Tools is not affiliated with Epic Games.</p>
+  <ul><li><a href="../changelog.html">Release notes</a></li><li><a href="https://github.com/BackEnd-Tools">GitHub</a></li></ul>
+</div></footer>
+<script src="../assets/graph.js"></script>
+</body>
+</html>

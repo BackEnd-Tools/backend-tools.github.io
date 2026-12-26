@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate Cleaner for Unreal Engine | BackEnd Tools</title>
+<meta name="description" content="Find duplicate assets in Unreal Engine 5.2 to 5.9 projects, point every reference at one of them and delete the rest.">
+<link rel="canonical" href="https://backend-tools.github.io/plugins/duplicate-cleaner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BackEnd Tools">
+<meta property="og:title" content="Duplicate Cleaner for Unreal Engine | BackEnd Tools">
+<meta property="og:description" content="Find duplicate assets in Unreal Engine 5.2 to 5.9 projects, point every reference at one of them and delete the rest.">
+<meta property="og:url" content="https://backend-tools.github.io/plugins/duplicate-cleaner.html">
+<meta property="og:image" content="https://backend-tools.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M7 14C17 14 17 6 27 6" fill="none" stroke="#f5a623" stroke-width="3"/><circle cx="6" cy="14" r="5" fill="#f5a623"/><circle cx="28" cy="6" r="5" fill="#fff"/></svg>BackEnd Tools</a>
+  <nav aria-label="Main"><a href="../index.html#plugins">Plugins</a><a href="../changelog.html">Release notes</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap two merge">
+  <div class="intro">
+    <h1>Duplicate Cleaner</h1>
+    <p class="lead">Find assets that exist more than once, keep one, and delete the others. Everything that used a copy now uses the one you kept.</p>
+    <div class="actions"><a class="button main" href="https://www.fab.com/listings/8a509f95-1b2e-4678-b680-ab9f39928eb5">Get it on Fab</a><a class="button" href="https://docs.google.com/document/d/1AmnzvsuGYr0dCwEb-XdYJv2x2it4dIXAi3gX6f7a7bs/edit">Read the docs</a></div>
+    <dl class="facts"><dt>Version</dt><dd>1.1</dd><dt>Engine</dt><dd>5.2 to 5.9</dd><dt>Platforms</dt><dd>Unreal Editor on Windows, Linux and Mac</dd></dl>
+  </div>
+  <div>
+    <label class="switch"><input type="checkbox">Use one, delete others</label>
+    <div class="graph" style="--h:300px;margin-top:16px" data-wires="door>wood; wall>wood1|before; house>wood2|before; wall>wood|after; house>wood|after">
+      <div class="node flow" style="--x:0px;--y:0px;--w:190px"><header>MI_Door</header><div class="pins"><ul class="out"><li class="object" data-pin="door">Texture</li></ul></div></div>
+      <div class="node flow" style="--x:0px;--y:104px;--w:190px"><header>MI_Wall</header><div class="pins"><ul class="out"><li class="object" data-pin="wall">Texture</li></ul></div></div>
+      <div class="node flow" style="--x:0px;--y:208px;--w:190px"><header>MI_House</header><div class="pins"><ul class="out"><li class="object" data-pin="house">Texture</li></ul></div></div>
+      <div class="node pure" style="--x:310px;--y:0px;--w:234px"><header>T_Wood</header><div class="pins"><ul><li class="object" data-pin="wood"><span class="when-split">Used by MI_Door</span><span class="when-merged">Used by all three</span></li></ul></div></div>
+      <div class="node pure copy" style="--x:310px;--y:104px;--w:234px"><header>T_Wood_1</header><div class="pins"><ul><li class="object" data-pin="wood1"><span class="when-split">Used by MI_Wall</span><span class="when-merged">Deleted</span></li></ul></div></div>
+      <div class="node pure copy" style="--x:310px;--y:208px;--w:234px"><header>T_Wood_Copy</header><div class="pins"><ul><li class="object" data-pin="wood2"><span class="when-split">Used by MI_House</span><span class="when-merged">Deleted</span></li></ul></div></div>
+    </div>
+    <p class="note">Example: three materials that use the same texture. Tick the box to merge the copies.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>What you can do with it</h2></div>
+  <div class="features">
+    <div><h3>See every duplicate</h3><p>The Duplicate Manager lists each group of duplicates in your project. Open it from Tools &gt; Duplicate Cleaner.</p></div>
+    <div><h3>Clean up in bulk</h3><p>Select the groups you want and replace or delete them together.</p></div>
+    <div><h3>Know what you get back</h3><p>File sizes show how much disk space each duplicate takes.</p></div>
+    <div><h3>Scan in the background</h3><p>The project is checked while the editor is idle. Start it, stop it, or turn it off.</p></div>
+    <div><h3>Catch copies as they arrive</h3><p>Get a notification when you add an asset that is already in the project, and switch to the existing one.</p></div>
+    <div><h3>Compare by name or by content</h3><p>Textures are compared by their pixels, so copies with different names are found too.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>Assets it compares by content</h2></div>
+  <p>Textures, static meshes, skeletal meshes, material instances, sound waves, animations, montages, curves, data tables and data assets.</p>
+</section>
+
+<section class="wrap" id="settings">
+  <div class="section-head"><h2>Settings</h2><p>Editor Preferences &gt; Plugins &gt; Duplicate Cleaner</p></div>
+  <table class="settings"><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead><tbody>
+    <tr><th scope="row">Notify New Duplicates</th><td>Tells you when a new asset duplicates one you already have.</td><td>On</td></tr>
+    <tr><th scope="row">Notify Comparison Method</th><td>How new duplicates are detected: By Name or By Content.</td><td>By Content</td></tr>
+    <tr><th scope="row">Notify Asset Types</th><td>Asset types to check in notifications and project scans. Empty means every supported type.</td><td>Empty</td></tr>
+    <tr><th scope="row">Notify Included Folders</th><td>Folders to check. Empty means every content folder.</td><td>/Game</td></tr>
+    <tr><th scope="row">Notify Excluded Folders</th><td>Folders to leave out.</td><td>Empty</td></tr>
+    <tr><th scope="row">Notify Delay</th><td>Seconds to wait after the last new asset, so that a bulk import gives one notification.</td><td>2 s</td></tr>
+    <tr><th scope="row">Scan Automatically</th><td>Checks the project in the background while you are not using the editor.</td><td>On</td></tr>
+    <tr><th scope="row">Scan Idle Delay</th><td>Idle time before the background scan starts.</td><td>10 s</td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>New in 1.1</h2></div>
+  <div class="panel notes"><div><h3>Added</h3><ul>
+    <li>Duplicate Manager: see every group of duplicates and replace or delete them in bulk</li>
+    <li>Background scan while the editor is idle</li>
+    <li>A notification when you add an asset that already exists in your project</li>
+    <li>File sizes, so you can see how much space you get back</li>
+  </ul></div><p><a href="../changelog.html#duplicate-cleaner">All changes in 1.1</a></p></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Unreal Engine is a trademark of Epic Games, Inc. BackEnd Tools is not affiliated with Epic Games.</p>
+  <ul><li><a href="../changelog.html">Release notes</a></li><li><a href="https://github.com/BackEnd-Tools">GitHub</a></li></ul>
+</div></footer>
+<script src="../assets/graph.js"></script>
+</body>
+</html>

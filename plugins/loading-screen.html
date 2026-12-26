@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading Screen for Unreal Engine | BackEnd Tools</title>
+<meta name="description" content="Show a loading screen between maps in Unreal Engine 4.27 and 5.0 to 5.9, with a progress bar, random tips, a screen per map and fade out.">
+<link rel="canonical" href="https://backend-tools.github.io/plugins/loading-screen.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BackEnd Tools">
+<meta property="og:title" content="Loading Screen for Unreal Engine | BackEnd Tools">
+<meta property="og:description" content="Show a loading screen between maps in Unreal Engine 4.27 and 5.0 to 5.9, with a progress bar, random tips, a screen per map and fade out.">
+<meta property="og:url" content="https://backend-tools.github.io/plugins/loading-screen.html">
+<meta property="og:image" content="https://backend-tools.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M7 14C17 14 17 6 27 6" fill="none" stroke="#f5a623" stroke-width="3"/><circle cx="6" cy="14" r="5" fill="#f5a623"/><circle cx="28" cy="6" r="5" fill="#fff"/></svg>BackEnd Tools</a>
+  <nav aria-label="Main"><a href="../index.html#plugins">Plugins</a><a href="../changelog.html">Release notes</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap two">
+  <div class="intro">
+    <h1>Loading Screen</h1>
+    <p class="lead">Show a screen while your maps load, then fade into the level. Pick a widget in the project settings and it appears on every level change.</p>
+    <div class="actions"><a class="button main" href="https://www.fab.com/listings/f5e8c2a4-6232-486b-be65-72ff68b2e813">Get it on Fab</a><a class="button" href="https://docs.google.com/document/d/1Rn_3OpitFcQ6xacdK1cNqnSYFx9_VJ_ch7tQ_SXX1Lc/edit">Read the docs</a></div>
+    <dl class="facts"><dt>Version</dt><dd>1.6</dd><dt>Engine</dt><dd>4.27, 5.0 to 5.9</dd><dt>Platforms</dt><dd>Windows, Linux, Mac, Android, iOS (4.27: Windows)</dd></dl>
+  </div>
+  <fieldset class="frames" style="margin-top:0">
+    <legend class="skip">Loading sequence</legend>
+    <input type="radio" name="frame" id="f1" checked><input type="radio" name="frame" id="f2"><input type="radio" name="frame" id="f3"><input type="radio" name="frame" id="f4"><input type="radio" name="frame" id="f5">
+    <div class="stage">
+      <img src="../assets/img/progress-67.jpg" width="1120" height="599" alt="Loading screen with a progress bar at 67 percent">
+      <img src="../assets/img/progress-95.jpg" width="1120" height="599" alt="The same screen at 95 percent">
+      <img src="../assets/img/progress-100.jpg" width="1120" height="599" alt="The same screen at 100 percent">
+      <img src="../assets/img/fade-out.jpg" width="1120" height="599" alt="The loading screen fading out over the new level">
+      <img src="../assets/img/fade-level.jpg" width="1120" height="599" alt="The new level after the loading screen has closed">
+    </div>
+    <div class="steps"><label for="f1">67%</label><label for="f2">95%</label><label for="f3">100%</label><label for="f4">Fade out</label><label for="f5">Level</label></div>
+    <p class="note">Captured in Unreal Engine. Choose a step to see it. Tips can be in any language; this one is Turkish for &ldquo;Blue marks on the map show hidden passages.&rdquo;</p>
+  </fieldset>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>Put a screen together from ready-made widgets</h2><p>Drop these into your own Widget Blueprint. Turn parts on and off, then open the level.</p></div>
+  <div class="demo">
+    <div class="demo-stage">
+      <img src="../assets/img/fade-level.jpg" width="1120" height="599" loading="lazy" alt="">
+      <div class="demo-screen">
+        <img class="on" src="../assets/img/castle-blue.jpg" width="1120" height="630" loading="lazy" alt=""><img src="../assets/img/space.jpg" width="1120" height="630" loading="lazy" alt=""><img src="../assets/img/cyberworld.jpg" width="1120" height="630" loading="lazy" alt="">
+        <span class="demo-tip">Tip: Look behind the waterfall.</span><span class="demo-percent">67%</span><span class="demo-bar"><i style="width:67%"></i></span>
+      </div>
+    </div>
+    <div class="demo-parts">
+      <label><input type="checkbox" name="bar" checked><span><b>Loading Progress Bar</b>Fills up as the map loads.</span></label>
+      <label><input type="checkbox" name="percent" checked><span><b>Loading Percentage</b>The same progress as a number.</span></label>
+      <label><input type="checkbox" name="tip" checked><span><b>Random Tip</b>Picks one line from your list each time.</span></label>
+      <label><input type="checkbox" name="background" checked><span><b>Random Background</b>Picks one picture from your list each time.</span></label>
+      <label><input type="checkbox" name="fade" checked><span><b>Fade Out Time</b>Fades into the level when loading ends.</span></label>
+      <button class="button main" type="button" hidden>Open level</button>
+    </div>
+  </div>
+  <p class="note">This is a drawing made for this page, not a capture. The frames at the top come from Unreal Engine.</p>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>What else it does</h2></div>
+  <div class="features">
+    <div><h3>A screen for each map</h3><p>List the maps that need a different widget. All others use the default one.</p></div>
+    <div><h3>Skip maps you choose</h3><p>Leave out the maps in your list, or turn it around and show the screen only for those.</p></div>
+    <div><h3>A screen when the game starts</h3><p>Set a separate widget for the first launch.</p></div>
+    <div><h3>Movies</h3><p>Play your own movie files between maps. Missing files are skipped.</p></div>
+    <div><h3>Minimum time</h3><p>Keep the screen up for a set number of seconds, so that short loads do not flash by.</p></div>
+    <div><h3>Close it when you are ready</h3><p>Keep the screen up until you call <code>End Loading Screen</code>. A timeout can close it if that call never comes.</p></div>
+    <div><h3>Progress in Blueprints</h3><p><code>Get Loading Progress</code> gives you the value for your own bar, ring or animation.</p></div>
+    <div><h3>Preview in the editor</h3><p>Loading screens show in Play In Editor, so you can check them without packaging. You can turn this off.</p></div>
+    <div><h3>Animated spinners</h3><p>Spinner materials are included and keep moving while the map loads.</p></div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="section-head"><h2>React to loading in Blueprints</h2><p>Three events tell you where the load is. This drawing shows their names and pins.</p></div>
+  <div class="graph" style="--h:250px;margin-top:0" data-wires="ready>end">
+    <div class="node event" style="--x:0px;--y:0px;--w:352px"><header>On Loading Started</header><div class="pins"><ul class="out"><li class="exec" aria-label="Then"></li><li class="string">Map Name</li></ul></div></div>
+    <div class="node event" style="--x:384px;--y:0px;--w:352px"><header>On Loading Finished</header><div class="pins"><ul class="out"><li class="exec" aria-label="Then"></li><li class="string">Map Name</li><li class="bool">Success</li></ul></div></div>
+    <div class="node event" style="--x:768px;--y:0px;--w:352px"><header>On Loading Screen Closed</header><div class="pins"><ul class="out"><li class="exec" aria-label="Then"></li><li class="string">Map Name</li></ul></div></div>
+    <div class="node event" style="--x:0px;--y:160px;--w:352px"><header>Event BeginPlay</header><div class="pins"><ul class="out"><li class="exec" data-pin="ready">Level is ready</li></ul></div></div>
+    <div class="node" style="--x:384px;--y:160px;--w:352px"><header>End Loading Screen</header><div class="pins"><ul><li class="exec" data-pin="end">Close the screen</li></ul></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>Example screens included</h2><p>Three widget sets to start from: Castle, Cyber World and Space.</p></div>
+  <div class="shots">
+    <figure><img src="../assets/img/castle-autumn.jpg" width="1120" height="630" loading="lazy" alt="Castle loading screen with a spinner in the corner"><figcaption>Castle</figcaption></figure>
+    <figure><img src="../assets/img/cyberworld.jpg" width="1120" height="630" loading="lazy" alt="Neon city loading screen with a spinner in the corner"><figcaption>Cyber World</figcaption></figure>
+    <figure><img src="../assets/img/space.jpg" width="1120" height="630" loading="lazy" alt="Astronaut on a red planet, with a spinner in the corner"><figcaption>Space</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap" id="settings">
+  <div class="section-head"><h2>Settings</h2><p>Project Settings &gt; Plugins &gt; Loading Screen</p></div>
+  <table class="settings"><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead><tbody>
+    <tr><th scope="row">Loading Screen Enabled</th><td>Shows the loading screen between maps.</td><td>On</td></tr>
+    <tr><th scope="row">Starting Screen Enabled</th><td>Shows the starting screen when the game launches.</td><td>On</td></tr>
+    <tr><th scope="row">Show In Play In Editor</th><td>Previews the screens in Play In Editor. Movies are not previewed.</td><td>On</td></tr>
+    <tr><th scope="row">Starting Screen Widget</th><td>The Widget Blueprint shown when the game starts.</td><td>None</td></tr>
+    <tr><th scope="row">Loading Screen Widget</th><td>The Widget Blueprint shown between maps.</td><td>None</td></tr>
+    <tr><th scope="row">Loading Screens Per Map</th><td>Maps in this list use their own widget.</td><td>Empty</td></tr>
+    <tr><th scope="row">Minimum Wait Time</th><td>Keeps the screen up for at least this many seconds.</td><td>0 s</td></tr>
+    <tr><th scope="row">Fade Out Time</th><td>Seconds the screen takes to fade out over the new level. 0 closes it at once.</td><td>0 s</td></tr>
+    <tr><th scope="row">Use Manual Trigger for Ending</th><td>Keeps the screen up until you call <code>End Loading Screen</code>.</td><td>Off</td></tr>
+    <tr><th scope="row">Manual Trigger Timeout</th><td>Closes a manual screen after this many seconds if the call never comes. 0 waits forever.</td><td>0 s</td></tr>
+    <tr><th scope="row">Ignored Maps</th><td>Maps that do not show a loading screen.</td><td>Empty</td></tr>
+    <tr><th scope="row">Use Ignore List to Allow</th><td>Turns the list around: only the maps in it show a loading screen.</td><td>Off</td></tr>
+    <tr><th scope="row">Also Show Video on Map Transaction</th><td>Plays movies between maps.</td><td>Off</td></tr>
+    <tr><th scope="row">Movie Paths</th><td>The movies to play.</td><td>Empty</td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>New in 1.6</h2></div>
+  <div class="panel notes"><div><h3>Added</h3><ul>
+    <li>Loading Progress Bar and Loading Percentage widgets, plus a <code>Get Loading Progress</code> node</li>
+    <li>Random Background and Random Tip widgets</li>
+    <li>Fade out when loading ends</li>
+    <li>A different loading screen for each map</li>
+    <li>Events: loading started, finished and screen closed</li>
+  </ul></div><p><a href="../changelog.html#loading-screen">All changes in 1.6</a></p></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Unreal Engine is a trademark of Epic Games, Inc. BackEnd Tools is not affiliated with Epic Games.</p>
+  <ul><li><a href="../changelog.html">Release notes</a></li><li><a href="https://github.com/BackEnd-Tools">GitHub</a></li></ul>
+</div></footer>
+<script src="../assets/graph.js"></script>
+<script src="../assets/loading-demo.js"></script>
+</body>
+</html>

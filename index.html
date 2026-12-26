@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BackEnd Tools: Unreal Engine plugins</title>
+<meta name="description" content="Five Unreal Engine code plugins: loading screens, HTTP requests from Blueprints, AWS request signing, modular characters and duplicate asset cleanup.">
+<link rel="canonical" href="https://backend-tools.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BackEnd Tools">
+<meta property="og:title" content="BackEnd Tools: Unreal Engine plugins">
+<meta property="og:description" content="Five Unreal Engine code plugins: loading screens, HTTP requests from Blueprints, AWS request signing, modular characters and duplicate asset cleanup.">
+<meta property="og:url" content="https://backend-tools.github.io/">
+<meta property="og:image" content="https://backend-tools.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M7 14C17 14 17 6 27 6" fill="none" stroke="#f5a623" stroke-width="3"/><circle cx="6" cy="14" r="5" fill="#f5a623"/><circle cx="28" cy="6" r="5" fill="#fff"/></svg>BackEnd Tools</a>
+  <nav aria-label="Main"><a href="index.html#plugins">Plugins</a><a href="changelog.html">Release notes</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap">
+  <div class="intro">
+    <h1>Unreal Engine plugins, ready to wire in</h1>
+    <p class="lead">Loading screens, HTTP requests, AWS signing, modular characters and duplicate asset cleanup. Set them up in the editor and use them from Blueprints.</p>
+  </div>
+  <div class="graph" style="--h:728px" data-wires="begin>seq-in; seq-0>ls; seq-1>mc; seq-2>aws; aws-then>api; aws-headers>api-headers">
+    <div class="node event wide" style="--x:0px;--y:220px;--w:176px"><header>Event BeginPlay</header>
+      <div class="pins"><ul class="out"><li class="exec" data-pin="begin">Your game</li></ul></div></div>
+    <div class="node flow wide" style="--x:226px;--y:220px;--w:146px"><header>Sequence</header>
+      <div class="pins"><ul><li class="exec" data-pin="seq-in" aria-label="Input"></li></ul>
+      <ul class="out"><li class="exec" data-pin="seq-0">Then 0</li><li class="exec" data-pin="seq-1">Then 1</li><li class="exec" data-pin="seq-2">Then 2</li></ul></div></div>
+    <div class="comment" style="--x:432px;--y:0px;--w:688px;--bh:728px"><h2>Runs in your game</h2>
+      <a class="node" href="plugins/loading-screen.html" style="--x:32px;--y:56px;--w:280px"><header>Loading Screen</header>
+        <div class="pins"><ul><li class="exec" data-pin="ls">Open Level</li></ul><ul class="out"><li class="float">Loading Progress</li></ul></div>
+        <div class="mini" aria-hidden="true"><img src="assets/img/castle-blue.jpg" width="1120" height="630" alt=""><span>Tip: Look behind the waterfall.</span><b></b><i></i></div>
+        <p>Progress bar, percentage, random tips and backgrounds, a screen per map, fade out.</p></a>
+      <a class="node" href="plugins/modular-character.html" style="--x:376px;--y:262px;--w:280px"><header>Modular Character</header>
+        <div class="pins"><ul><li class="exec" data-pin="mc">Set parts</li></ul><ul class="out"><li class="struct array">Character Parts</li></ul></div>
+        <p>Swap meshes and materials at runtime, replicated.</p></a>
+      <div class="comment pair" style="--x:16px;--y:416px;--w:656px;--bh:296px"><h3>Better together: call AWS, get a struct back</h3>
+        <a class="node" href="plugins/aws-signer.html" style="--x:16px;--y:54px;--w:280px"><header>1. AWS Signer</header>
+          <div class="pins"><ul><li class="exec" data-pin="aws">Sign the call</li></ul><ul class="out"><li class="exec" data-pin="aws-then" aria-label="Then"></li><li class="struct array" data-pin="aws-headers">Signed headers</li></ul></div>
+          <p>SigV4 and SigV4a signatures for calls to AWS.</p></a>
+        <a class="node" href="plugins/api-builder-pro.html" style="--x:360px;--y:54px;--w:280px"><header>2. API Builder Pro</header>
+          <div class="pins"><ul><li class="exec" data-pin="api">Send it</li><li class="struct array" data-pin="api-headers">Headers</li></ul><ul class="out"><li aria-hidden="true" class="blank"></li><li class="struct">Your Struct</li></ul></div>
+          <p>HTTP requests that fill your own struct with the answer.</p></a>
+        <p>AWS Signer signs the request. Copy its headers into API Builder Pro with <code>Add Header</code>, and the answer lands in your struct. Each plugin also works on its own.</p>
+      </div>
+    </div>
+    <div class="comment" style="--x:0px;--y:528px;--w:372px;--bh:200px"><h2>Runs in the editor</h2>
+      <a class="node pure" href="plugins/duplicate-cleaner.html" style="--x:24px;--y:52px;--w:324px"><header>Duplicate Cleaner</header>
+        <div class="pins"><ul><li class="object array">Duplicates</li></ul><ul class="out"><li class="object">One asset</li></ul></div>
+        <p>Find duplicate assets and point every reference at one.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="plugins">
+  <div class="section-head"><h2>Plugins</h2><p>Check that your engine version is covered, then open a plugin for details.</p></div>
+  <ul class="plugins">
+    <li><h3><a href="plugins/loading-screen.html">Loading Screen</a></h3>
+      <p>Show a screen while a map loads, with a progress bar, percentage, random tips and random backgrounds. Give each map its own screen, play a movie, and fade into the level.</p>
+      <dl class="facts"><dt>Engine</dt><dd>4.27 to 5.9</dd><dt>Version</dt><dd>1.6</dd></dl></li>
+    <li><h3><a href="plugins/api-builder-pro.html">API Builder Pro</a></h3>
+      <p>Send HTTP requests from Blueprints. The JSON or XML answer is read into a struct you made.</p>
+      <dl class="facts"><dt>Engine</dt><dd>5.1 to 5.9</dd><dt>Version</dt><dd>1.1</dd></dl></li>
+    <li><h3><a href="plugins/aws-signer.html">AWS Signer</a></h3>
+      <p>Sign requests to API Gateway, S3 and other AWS services, for one region or several.</p>
+      <dl class="facts"><dt>Engine</dt><dd>5.0 to 5.9</dd><dt>Version</dt><dd>1.1</dd></dl></li>
+    <li><h3><a href="plugins/modular-character.html">Modular Character</a></h3>
+      <p>Build a character from separate meshes and materials, and change any part while the game runs. Works in multiplayer.</p>
+      <dl class="facts"><dt>Engine</dt><dd>5.1 to 5.8</dd><dt>Version</dt><dd>1.6</dd></dl></li>
+    <li><h3><a href="plugins/duplicate-cleaner.html">Duplicate Cleaner</a></h3>
+      <p>Find assets that exist more than once, see how much space they take, and merge them without breaking references.</p>
+      <dl class="facts"><dt>Engine</dt><dd>5.2 to 5.9</dd><dt>Version</dt><dd>1.1</dd></dl></li>
+  </ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Unreal Engine is a trademark of Epic Games, Inc. BackEnd Tools is not affiliated with Epic Games.</p>
+  <ul><li><a href="changelog.html">Release notes</a></li><li><a href="https://github.com/BackEnd-Tools">GitHub</a></li></ul>
+</div></footer>
+<script src="assets/graph.js"></script>
+</body>
+</html>

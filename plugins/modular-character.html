@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular Character for Unreal Engine | BackEnd Tools</title>
+<meta name="description" content="Build characters from separate meshes and materials in Unreal Engine 5.1 to 5.8, and change parts at runtime with replication.">
+<link rel="canonical" href="https://backend-tools.github.io/plugins/modular-character.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BackEnd Tools">
+<meta property="og:title" content="Modular Character for Unreal Engine | BackEnd Tools">
+<meta property="og:description" content="Build characters from separate meshes and materials in Unreal Engine 5.1 to 5.8, and change parts at runtime with replication.">
+<meta property="og:url" content="https://backend-tools.github.io/plugins/modular-character.html">
+<meta property="og:image" content="https://backend-tools.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M7 14C17 14 17 6 27 6" fill="none" stroke="#f5a623" stroke-width="3"/><circle cx="6" cy="14" r="5" fill="#f5a623"/><circle cx="28" cy="6" r="5" fill="#fff"/></svg>BackEnd Tools</a>
+  <nav aria-label="Main"><a href="../index.html#plugins">Plugins</a><a href="../changelog.html">Release notes</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap two">
+  <div class="intro">
+    <h1>Modular Character</h1>
+    <p class="lead">Build a character from separate parts, and change any of them while the game runs. Other players see the change too.</p>
+    <div class="actions"><a class="button main" href="https://www.fab.com/listings/33b5c144-c1ac-4fed-a989-bb8b329f6f05">Get it on Fab</a><a class="button" href="https://docs.google.com/document/d/1Zim1fAP1uvbs-yGSvdFJTTo4Jrr21pwnrzDX_I64ZnY/edit">Read the docs</a></div>
+    <p class="note fab-name">On Fab as ModuFusion: Character Customization Unleashed</p>
+    <dl class="facts"><dt>Version</dt><dd>1.6</dd><dt>Engine</dt><dd>5.1 to 5.8</dd><dt>Platforms</dt><dd>Windows, Linux, Mac, Android, iOS</dd><dt>Network</dt><dd>Standalone, listen server, dedicated server</dd></dl>
+  </div>
+  <div class="graph" style="--h:384px;margin-top:0" data-wires="head>c-head; torso>c-torso; legs>c-legs">
+    <div class="node pure" style="--x:0px;--y:0px;--w:220px"><header>Character Part<small>Name: Head</small></header><div class="pins"><ul><li class="object">Mesh</li><li class="object array">Materials</li></ul><ul class="out"><li class="struct" data-pin="head">Part</li></ul></div></div>
+    <div class="node pure" style="--x:0px;--y:128px;--w:220px"><header>Character Part<small>Name: Torso</small></header><div class="pins"><ul><li class="object">Mesh</li><li class="object array">Materials</li></ul><ul class="out"><li class="struct" data-pin="torso">Part</li></ul></div></div>
+    <div class="node pure" style="--x:0px;--y:256px;--w:220px"><header>Character Part<small>Name: Legs</small></header><div class="pins"><ul><li class="object">Mesh</li><li class="object array">Materials</li></ul><ul class="out"><li class="struct" data-pin="legs">Part</li></ul></div></div>
+    <div class="node" style="--x:310px;--y:110px;--w:234px"><header>Modular Character<small>Component on your character</small></header><div class="pins"><ul><li class="struct" data-pin="c-head">Head</li><li class="struct" data-pin="c-torso">Torso</li><li class="struct" data-pin="c-legs">Legs</li></ul></div><p>One character, one animation class.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="clips">
+  <div class="section-head"><h2>See it in Unreal Engine</h2><p>Recorded in the editor with an earlier version of the plugin.</p></div>
+  <div class="shots">
+    <figure><video class="clip" src="../assets/video/mc-swap.mp4" poster="../assets/img/mc-swap.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A character's top, trousers and shoes change one after another"></video><figcaption>Swap clothes while the game runs. Avatar and clothes not included.</figcaption></figure>
+    <figure><video class="clip" src="../assets/video/mc-next-map.mp4" poster="../assets/img/mc-next-map.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="The outfit chosen in the first map is still on the character in the next map"></video><figcaption>Choose an outfit, then wear it in the next map. Avatar and clothes not included.</figcaption></figure>
+    <figure><video class="clip" src="../assets/video/mc-parts.mp4" poster="../assets/img/mc-parts.jpg" width="960" height="540" muted loop playsinline controls preload="none" aria-label="A character made of differently colored parts runs across a map"></video><figcaption>Each color is a separate part, and they all move together.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>Change a part, and everyone sees it</h2><p>Call <code>Set Character Part</code> on the player's own character. The server passes the change on.</p></div>
+  <div class="graph" style="--h:130px;margin-top:0" data-wires="pick>set; part>set-part; set-then>srv; srv-out>ev">
+    <div class="node event" style="--x:0px;--y:0px;--w:230px"><header>Player picks an outfit</header><div class="pins"><ul class="out"><li class="exec" data-pin="pick" aria-label="Then"></li><li class="struct" data-pin="part">New part</li></ul></div></div>
+    <div class="node" style="--x:290px;--y:0px;--w:240px"><header>Set Character Part</header><div class="pins"><ul><li class="exec" data-pin="set" aria-label="Input"></li><li class="struct" data-pin="set-part">Character Parts</li></ul><ul class="out"><li class="exec" data-pin="set-then" aria-label="Then"></li></ul></div></div>
+    <div class="node flow" style="--x:590px;--y:0px;--w:200px"><header>Server</header><div class="pins"><ul><li class="exec" data-pin="srv">Replicates</li></ul><ul class="out"><li class="exec" data-pin="srv-out" aria-label="Then"></li></ul></div></div>
+    <div class="node event" style="--x:850px;--y:0px;--w:270px"><header>On Character Parts Are Changed<small>For every player</small></header><div class="pins"><ul><li class="exec" data-pin="ev">Refresh UI</li></ul><ul class="out"><li class="struct array">Parts</li></ul></div></div>
+  </div>
+  <div class="features" id="network" style="margin-top:48px">
+    <div><h3>Standalone</h3><p>Single-player games change the part right away, with no server.</p></div>
+    <div><h3>Listen server</h3><p>The host sees every change too, both their own and those of the other players.</p></div>
+    <div><h3>Dedicated server</h3><p>The server keeps the parts and sends them to every player, also to those who join later.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>What you can do with it</h2></div>
+  <div class="features">
+    <div><h3>Set one part or all of them</h3><p>Use <code>Set Character Part</code> for a single change and <code>Set Character Parts</code> for a full outfit.</p></div>
+    <div><h3>Keep the outfit</h3><p>Parts are saved to your Game Instance, so they return after a respawn or in the next map. Your Game Instance needs the Modular Character interface.</p></div>
+    <div><h3>Start from a data table</h3><p>List your parts in a table, and the component builds the character from it.</p></div>
+    <div><h3>Swap the animation class</h3><p>Change it at runtime. The change is replicated.</p></div>
+    <div><h3>Let it create the meshes</h3><p>The component can add the skeletal meshes for you, or use the ones you placed.</p></div>
+    <div><h3>Works with ALS</h3><p>Use it with the default character of <a href="https://github.com/Sixze/ALS-Refactored">ALS-Refactored</a>, the C++ version of Advanced Locomotion System V4. Turn on only <code>Force Name Match with Component</code>, and name your mesh components like your parts.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="settings">
+  <div class="section-head"><h2>Component settings</h2><p>Select the Modular Character component on your character to see these in the Details panel.</p></div>
+  <table class="settings"><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead><tbody>
+    <tr><th scope="row">Select Best Options for Me</th><td>Chooses the setup at runtime, so you can leave the options below alone.</td><td>On</td></tr>
+    <tr><th scope="row">Auto Create Skeletal Meshes</th><td>Adds a skeletal mesh for each part, and removes ones you added yourself.</td><td>Off</td></tr>
+    <tr><th scope="row">Use Parent Skeletal Mesh as Root</th><td>Uses the parent mesh as an invisible root instead of as a part.</td><td>Off</td></tr>
+    <tr><th scope="row">Force Name Match with Component</th><td>Matches parts to the meshes you placed by name. Only when the meshes are not created for you.</td><td>Off</td></tr>
+    <tr><th scope="row">Configure for Master Pose</th><td>All parts follow the pose of the main mesh.</td><td>Off</td></tr>
+    <tr><th scope="row">Configure for Copy Pose</th><td>Parts copy the pose of the main mesh. Use this or Master Pose, not both.</td><td>Off</td></tr>
+    <tr><th scope="row">Character Anim Class</th><td>The animation class for the whole character.</td><td>None</td></tr>
+    <tr><th scope="row">Construction Table</th><td>The data table that lists the starting parts.</td><td>None</td></tr>
+    <tr><th scope="row">Default Character Parts</th><td>The parts the character starts with.</td><td>Empty</td></tr>
+  </tbody></table>
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>New in 1.6</h2></div>
+  <div class="panel notes"><div><h3>Added</h3><ul>
+    <li>The animation class can be changed at runtime and is replicated</li>
+    <li><code>Set Character Parts</code> now saves the parts to the Game Instance, like <code>Set Character Part</code></li>
+  </ul></div><p><a href="../changelog.html#modular-character">All changes in 1.6</a></p></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Unreal Engine is a trademark of Epic Games, Inc. BackEnd Tools is not affiliated with Epic Games.</p>
+  <ul><li><a href="../changelog.html">Release notes</a></li><li><a href="https://github.com/BackEnd-Tools">GitHub</a></li></ul>
+</div></footer>
+<script src="../assets/graph.js"></script>
+<script src="../assets/clips.js"></script>
+</body>
+</html>
